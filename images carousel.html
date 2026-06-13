@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slideshow of Images</title>
+</head>
+<style>
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .imgcontainer{
+        height: 70svh;
+        width: 50%;
+        background-color: lightcoral;
+        background-repeat: no-repeat;
+        background-size: cover;
+        margin-top: 7%;
+    }
+</style>
+<body>
+    <script>
+        var images = [
+            "https://img.freepik.com/free-photo/crowded-scene-indian-city_23-2151765624.jpg?ga=GA1.1.1086340654.1734684278&semt=ais_hybrid",
+            "https://img.freepik.com/premium-photo/eiffel-tower-river-seine-twilight-paris-france_255553-1765.jpg?ga=GA1.1.1086340654.1734684278&semt=ais_hybrid",
+            "https://img.freepik.com/free-photo/view-spaarne-river-haarlem-nl_181624-11015.jpg?ga=GA1.1.1086340654.1734684278&semt=ais_hybrid",
+            "https://img.freepik.com/free-photo/famous-view-big-ben-houses-parliament-london-uk_268835-1111.jpg?ga=GA1.1.1086340654.1734684278&semt=ais_hybrid",
+            "https://img.freepik.com/free-photo/indian-city-buildings-scene_23-2151823131.jpg?ga=GA1.1.1086340654.1734684278&semt=ais_hybrid"
+        ]
+        body = document.body;
+        var imgcont = document.createElement("div");
+        imgcont.setAttribute("class", "imgcontainer");
+        body.appendChild(imgcont);
+        var index = 0;
+        btn1 = document.createElement("button");
+        btn2 = document.createElement("button");
+        
+        btn1.style.height = "40px";
+        btn1.style.width = "40px";
+        btn1.style.borderRadius = "50%";
+        btn1.style.backgroundColor = "aliceblue";
+        btn1.style.fontSize = "28px"
+        // btn1.style.marginTop = "20%"
+
+        btn2.style.height = "40px";
+        btn2.style.width = "40px";
+        btn2.style.borderRadius = "50%";
+        btn2.style.backgroundColor = "aliceblue";
+        btn2.style.fontSize = "28px";
+        // btn2.style.marginTop = "7%"
+
+        imgcont.style.display = "flex";
+        imgcont.style.justifyContent = "space-between";
+        imgcont.style.alignItems = "center";
+
+        btn1.innerHTML = "<";
+        btn2.innerHTML = ">";
+
+        imgcont.appendChild(btn1);
+        imgcont.appendChild(btn2);
+
+        function prev(){
+            index --;
+            if (index < 0){
+                index = images.length - 1;
+                imgcont.style.backgroundImage = `url(${images[index]})`;
+            } 
+            else{
+                imgcont.style.backgroundImage = `url(${images[index]})`;
+            }
+             
+        }
+        function next(){
+            index ++;
+    
+            if (index > images.length-1){
+                index = 0;
+                imgcont.style.backgroundImage = `url(${images[index]})`;
+            }
+            else{
+                imgcont.style.backgroundImage = `url(${images[index]})`;
+            }
+        }
+        btn1.addEventListener("click", prev);
+        btn2.addEventListener("click", next);
+        imgcont.style.backgroundImage = `url(${images[index]})`;
+    
+    </script>
+
+</body>
+</html>
